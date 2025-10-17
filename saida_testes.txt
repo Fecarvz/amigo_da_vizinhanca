@@ -1,0 +1,142 @@
+🚀 Iniciando os testes da API em http://localhost:8080...
+------------------------------------------------
+✅ Teste 1: Verificando se o servidor está no ar (Health Check)...
+{
+  "status": "ok"
+}
+------------------------------------------------
+✅ Teste 2: Registrando um novo usuário (Ana)...
+{
+  "error": "Usuário com este CPF ou Email já existe."
+}
+
+✅ Teste 2.1: Tentando registrar o mesmo usuário novamente (deve dar erro)...
+{
+  "error": "Usuário com este CPF ou Email já existe."
+}
+
+✅ Teste 2.2: Registrando um segundo usuário (Carlos)...
+{
+  "message": "Usuário criado com sucesso!",
+  "user": {
+    "nome": "Carlos Pereira",
+    "email": "carlos@email.com",
+    "cpf": "222.222.222-22",
+    "bloco": "Bloco C, Apt 303",
+    "descricao": "Oi, sou o Carlos!"
+  }
+}
+------------------------------------------------
+✅ Teste 3: Fazendo login com a Ana (credenciais corretas)...
+Token recebido: fake-jwt-token-for-111.111.111-11
+
+✅ Teste 3.1: Tentando fazer login com senha errada (deve dar erro)...
+{
+  "error": "Email ou senha inválidos."
+}
+------------------------------------------------
+✅ Teste 4: Ana colocando um item à venda (Bolo de Chocolate)...
+ID do Bolo criado: 1760653503167
+
+✅ Teste 4.1: Ana Postando um pedido de ajuda (Eletricista)
+ID da Torta criada: 1760653503174
+------------------------------------------------
+✅ Teste 5: Listando todos os itens disponíveis (sem filtro)...
+[
+  {
+    "id": "1760653503167",
+    "nome": "Bolo de Chocolate",
+    "descricao": "Delicioso bolo caseiro.",
+    "fotoUrl": "http://example.com/bolo.jpg",
+    "cpfVendedor": "111.111.111-11",
+    "preco": 50.5,
+    "topicoEncerrado": false,
+    "tipo": "servico"
+  },
+  {
+    "id": "1760653503174",
+    "nome": "Ajuda para encontrar eletricista.",
+    "descricao": "Bom dia pessoa. Tudo bem? Alguém tem algum contato para eletricista?",
+    "fotoUrl": "http://example.com/eletricista.jpg",
+    "cpfVendedor": "111.111.111-11",
+    "preco": 0.0,
+    "topicoEncerrado": false,
+    "tipo": "ajuda"
+  }
+]
+
+✅ Teste 5.1: Listando apenas itens do tipo 'ajuda'...
+[
+  {
+    "id": "1760653503174",
+    "nome": "Ajuda para encontrar eletricista.",
+    "descricao": "Bom dia pessoa. Tudo bem? Alguém tem algum contato para eletricista?",
+    "fotoUrl": "http://example.com/eletricista.jpg",
+    "cpfVendedor": "111.111.111-11",
+    "preco": 0.0,
+    "topicoEncerrado": false,
+    "tipo": "ajuda"
+  }
+]
+
+✅ Teste 5.2: Listando apenas itens do tipo 'servico'...
+[
+  {
+    "id": "1760653503167",
+    "nome": "Bolo de Chocolate",
+    "descricao": "Delicioso bolo caseiro.",
+    "fotoUrl": "http://example.com/bolo.jpg",
+    "cpfVendedor": "111.111.111-11",
+    "preco": 50.5,
+    "topicoEncerrado": false,
+    "tipo": "servico"
+  }
+]
+
+✅ Teste 5.3: Listando apenas itens do tipo 'doacao'...
+[]
+✅ Teste 6: Carlos comprando o Bolo de Chocolate da Ana...
+{
+  "message": "Compra realizada com sucesso!"
+}
+------------------------------------------------
+✅ Teste 7: Listando itens novamente (Bolo de Chocolate não deve aparecer)...
+[
+  {
+    "id": "1760653503174",
+    "nome": "Ajuda para encontrar eletricista.",
+    "descricao": "Bom dia pessoa. Tudo bem? Alguém tem algum contato para eletricista?",
+    "fotoUrl": "http://example.com/eletricista.jpg",
+    "cpfVendedor": "111.111.111-11",
+    "preco": 0.0,
+    "topicoEncerrado": false,
+    "tipo": "ajuda"
+  }
+]
+------------------------------------------------
+✅ Teste 8: Atualizando a descrição do pedido de ajuda...
+{
+  "id": "1760653503174",
+  "nome": "Ajuda para encontrar eletricista.",
+  "descricao": "Pessoal, alguém conhece um eletricista?! URGENTE!",
+  "fotoUrl": "http://example.com/eletricista.jpg",
+  "cpfVendedor": "111.111.111-11",
+  "preco": 0.0,
+  "topicoEncerrado": false,
+  "tipo": "ajuda"
+}
+
+✅ Teste 8.1: Deletando o pedido de ajuda
+{
+  "message": "Item deletado com sucesso."
+}
+
+✅ Teste 8.2: Listando itens para confirmar a deleção (deve estar vazio)...
+[]
+
+✅ Teste 8.3: Deletando o usuário Carlos...
+{
+  "message": "Usuário deletado com sucesso."
+}
+------------------------------------------------
+🏁 Testes finalizados!
